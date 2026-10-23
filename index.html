@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome to FSD E-Book's Website</title>
+
+    <script>
+        function validate() {
+
+            var uname = document.f1.username.value;
+
+            if (uname.length <= 0) {
+                alert("Please enter username");
+                document.f1.username.focus();
+                return false;
+            }
+
+            if (uname.length < 8) {
+                alert("Username should be at least 8 characters");
+                document.f1.username.focus();
+                return false;
+            }
+
+            var pwd = document.f1.password.value;
+
+            if (pwd.length <= 0) {
+                alert("Please enter password");
+                document.f1.password.focus();
+                return false;
+            }
+
+            if (pwd.length < 6) {
+                alert("Password should be at least 6 characters");
+                document.f1.password.focus();
+                return false;
+            }
+
+            var email = document.f1.email.value;
+
+            if (email.length <= 0) {
+                alert("Please enter email");
+                document.f1.email.focus();
+                return false;
+            }
+
+            if (email.indexOf("@") == -1 || email.indexOf(".") == -1) {
+                alert("Please enter a valid Email ID");
+                document.f1.email.focus();
+                return false;
+            }
+
+            var phno = document.f1.phno.value;
+
+            if (phno.length <= 0) {
+                alert("Please enter phone number");
+                document.f1.phno.focus();
+                return false;
+            }
+
+            if (isNaN(phno)) {
+                alert("Phone number should contain only digits");
+                document.f1.phno.focus();
+                return false;
+            }
+
+            if (phno.length != 10) {
+                alert("Phone number must be 10 digits");
+                document.f1.phno.focus();
+                return false;
+            }
+
+            var flag = false;
+
+            for (var i = 0; i < document.f1.gen.length; i++) {
+                if (document.f1.gen[i].checked) {
+                    flag = true;
+                }
+            }
+
+            if (!flag) {
+                alert("Please choose Gender");
+                return false;
+            }
+
+            flag = false;
+
+            for (var i = 0; i < document.f1.lang.length; i++) {
+                if (document.f1.lang[i].checked) {
+                    flag = true;
+                }
+            }
+
+            if (!flag) {
+                alert("Please select at least one language");
+                return false;
+            }
+
+            var addr = document.f1.address.value;
+
+            if (addr.length <= 0) {
+                alert("Please enter address");
+                document.f1.address.focus();
+                return false;
+            }
+
+            alert("Registration Successful");
+            return true;
+        }
+    </script>
+</head>
+<body>
+<center>
+<h2>Registration Form</h2>
+<form name="f1" onsubmit="return validate()">
+<table cellpadding="1" align="center">
+<tr><td>Username:*</td>
+<td><input type="text" name="username"></td></tr>
+<tr><td>Password:*</td>
+<td><input type="password" name="password"></td>
+</tr>
+<tr><td>Email</td>
+<td><input type="text" name="email"></td></tr>
+<tr><td>Phone Number</td>
+<td><input type="text" name="phno"></td></tr>
+<tr><td>Gender</td>
+    <td>
+        <input type="radio" name="gen" value="Male">Male
+        <input type="radio" name="gen" value="Female">Female
+    </td>
+</tr>
+<tr>
+    <td>Languages</td>
+    <td>
+        <input type="checkbox" name="lang" value="English">English
+        <input type="checkbox" name="lang" value="Telugu">Telugu
+        <input type="checkbox" name="lang" value="Hindi">Hindi
+        <input type="checkbox" name="lang" value="Tamil">Tamil
+    </td>
+</tr>
+<tr><td>Address</td>
+    <td>
+        <textarea name="address" rows="4" cols="25"></textarea>
+    </td>
+</tr>
+
+<tr><td colspan="2" align="center">
+        <input type="submit" value="Register">
+        <input type="reset" value="Reset">
+    </td>
+</tr>
+</table>
+</form>
+</center>
+</body>
+</html>

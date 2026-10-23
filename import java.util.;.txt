@@ -1,0 +1,5 @@
+import java.util.*;
+public class Solution1{
+public List<List<String>> groupAnagrams(String[] strs){
+if(strs==null || strs.
+publis static void main(String[] args){

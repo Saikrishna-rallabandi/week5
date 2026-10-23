@@ -1,0 +1,44 @@
+interface Animal{
+void sound();
+}
+class Dog implements Animal{
+public void sound(){
+System.out.println("Dog barks");
+}
+}
+public class Main{
+public static void main(String[] args){
+Animal a=new Dog();
+a.sound();
+}
+}
+
+
+class Student{
+student(){
+System.out.println("Default constructor called");
+}
+}
+public class Main{
+public static void main(String[] args){
+Student s= new Student();
+}
+}
+
+
+
+class Student{
+int age;
+Student(int a){
+age=a;
+}
+void display(){
+System.out.println("Age:"+age);
+}
+}
+public class Main{
+public static void main(String[] args){
+Student s=new Student(21);
+s.display();
+}
+}
